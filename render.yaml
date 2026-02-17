@@ -1,0 +1,45 @@
+# Render Blueprint Configuration
+# https://render.com/docs/blueprint-spec
+
+databases:
+  - name: ride-matching-db
+    databaseName: ride_matching
+    user: ride_user
+    plan: free
+    region: oregon
+
+services:
+  - type: web
+    name: ride-matching-api
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DB_HOST
+        fromDatabase:
+          name: ride-matching-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: ride-matching-db
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: ride-matching-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: ride-matching-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: ride-matching-db
+          property: database
+      - key: JWT_SECRET
+        generateValue: true
