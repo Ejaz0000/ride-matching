@@ -2,6 +2,10 @@
 
 A REST API for matching riders with nearby drivers using Node.js, Express, and PostgreSQL.
 
+## Live API
+
+**Deployed at:** https://ride-matching-api.onrender.com/
+
 ## Prerequisites
 
 - Node.js (v18 or higher)
